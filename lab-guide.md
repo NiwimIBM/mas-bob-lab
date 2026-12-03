@@ -12,7 +12,7 @@ There is no custom REST code and no custom Python tool. The Maximo MCP server ex
 
 Everyone in the workshop has their own watsonx Orchestrate environment but shares one Maximo. To keep your job plans apart from those of other participants, the agent adds your participant ID in square brackets to the start of every job plan description it creates, for example `[P07] Dismantling of brake cylinder`.
 
-You work from a BRD instead of long prompts. Bob converts the BRD into a standard operating procedure (SOP), builds the solution from the SOP, tests it, evaluates it and documents it. You send short prompts such as `Create SOP for this BRD @docs/jobplan-brd.md`. You open the watsonx Orchestrate and Maximo user interfaces only to check the result.
+You work from a BRD instead of long prompts. Bob converts the BRD into a standard operating procedure (SOP), builds the solution from the SOP and tests it. You send short prompts such as `Create SOP for this BRD @docs/jobplan-brd.md`. You open the watsonx Orchestrate and Maximo user interfaces only to check the result.
 
 This lab follows the approach of the IBM Developer tutorial [Build AI agents from business requirements with IBM Bob and watsonx Orchestrate](https://developer.ibm.com/tutorials/build-ai-agents-business-requirements-bob-watsonx-orchestrate/). It uses Maximo instead of IT incident handling.
 
@@ -24,7 +24,7 @@ This lab follows the approach of the IBM Developer tutorial [Build AI agents fro
 | Knowledge base | `air_brake_manual` | The Indian Railways Wagon Maintenance Manual 2015, Chapter 7, Air Brake System. The only source of technical content. |
 | MCP toolkit | `maximo_mcp_toolkit` with one tool, `os_mxapijobplan-createjobplan` | Creates a job plan with its tasks in Maximo through the Maximo MCP server. |
 | Connection | `maximo_mcp` | A key-value connection (`key_value`) with one entry named `apikey` that holds the Maximo MCP API key. The toolkit sends it as the `apikey` header at run time. |
-| Added in step 8 (optional) | Read tools from the MCP server | Read-only tools for existing job plans and work orders, if the server offers them. |
+| Added in step 7 (optional) | Read tools from the MCP server | Read-only tools for existing job plans and work orders, if the server offers them. |
 
 ### How the products work together
 
@@ -51,7 +51,7 @@ flowchart LR
 ### Design principles
 
 - **Manual only.** Steps, tools, materials and safety notes come from the knowledge base. If the manual does not cover the request, the agent says so and stops.
-- **Explicit confirmation.** The agent instructions require an explicit "yes" or "approve" to the current table before the Maximo tool is called. Guardrail test 3 in step 9 checks this.
+- **Explicit confirmation.** The agent instructions require an explicit "yes" or "approve" to the current table before the Maximo tool is called. Guardrail test 3 in step 8 checks this.
 - **Least tools.** Only the job plan creation tool of the Maximo MCP server is exposed to the agent, not the whole server.
 - **Approval stays in Maximo.** The agent cannot approve or activate a job plan, and it never sets a status.
 - **Secrets stay out of chat.** The Maximo MCP API key lives in a git-ignored `.env` file and in a watsonx Orchestrate connection. Bob never reads the file.
@@ -79,8 +79,6 @@ In this step you launch Bob from watsonx Orchestrate. Bob prepares the developme
 
 - **sop-builder** converts the BRD into a standard operating procedure.
 - **wxo-builder** creates and tests agents, toolkits and knowledge bases.
-- **agent-instructions-evaluator** evaluates agent instructions and behavior.
-- **wxo-analyzer** analyzes and documents the finished solution.
 
 1. Log in to **watsonx Orchestrate**.
 2. Click **Create agent**.
@@ -93,7 +91,7 @@ In this step you launch Bob from watsonx Orchestrate. Bob prepares the developme
 9. If Bob asks for an API key, generate one in watsonx Orchestrate (profile icon, **Settings**, **API details**, **Generate API key**). Paste it into the Bob prompt and press **Enter**. Do not paste it into a chat message.
 10. Wait for the success message. The agents in your watsonx Orchestrate environment appear in the right-side panel in Bob.
 11. Open the **Explorer** and review the workspace. The `.bob` folder holds the skills and the MCP server configuration. Bob also creates the standard project folders (`agents`, `connections`, `knowledge-bases`, `tools` and others).
-12. Open `.bob/mcp.json` and confirm that `watsonx-orchestrate-adk` and `watsonx-orchestrate-adk-docs` are listed. Open `.bob/skills` and confirm that `sop-builder`, `wxo-builder`, `agent-instructions-evaluator` and `wxo-analyzer` are present.
+12. Open `.bob/mcp.json` and confirm that `watsonx-orchestrate-adk` and `watsonx-orchestrate-adk-docs` are listed. Open `.bob/skills` and confirm that `sop-builder` and `wxo-builder` are present.
 
 > **Note:** Bob runs ADK commands with a command-line token that expires after a short time. If a later step stops with "token is missing or expired", run `orchestrate env activate <your environment name>` yourself in a terminal in your workspace folder (use `./venv/bin/orchestrate` if the ADK is in the project `venv` folder), enter your watsonx Orchestrate API key at the prompt, and tell Bob to continue. Check with `orchestrate agents list`, which must print a table. Never let Bob run `env activate` or handle that key.
 
@@ -144,7 +142,7 @@ curl -sS -o /dev/null -w "HTTP %{http_code}\n" --max-time 20 \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"lab-check","version":"1.0"}}}'
 ```
 
-`HTTP 200` means the URL is correct and the server is reachable. It does not prove that your key is valid, because the Maximo MCP server answers `initialize` and `tools/list` without a key. A `401` or `403` means the server rejected the request. A connection error or timeout means the URL is wrong or the server cannot be reached. If your facilitator tells you this check does not work for your server, skip it. The first real proof that the key works is the job plan creation in step 7.
+`HTTP 200` means the URL is correct and the server is reachable. It does not prove that your key is valid, because the Maximo MCP server answers `initialize` and `tools/list` without a key. A `401` or `403` means the server rejected the request. A connection error or timeout means the URL is wrong or the server cannot be reached. If your facilitator tells you this check does not work for your server, skip it. The first real proof that the key works is the job plan creation in step 6.
 
 **Checkpoint:** `docs/` contains the three lab files, `.env` exists with mode 600 and is listed in `.gitignore`, and (if you ran the optional check) the MCP server answers with `HTTP 200`. The `HTTP 200` proves neither that your key nor that your participant ID is valid. The setup script that Bob creates in step 4 checks the format of your values. Your key is first proven when a job plan is created.
 
@@ -206,7 +204,7 @@ In this step Bob builds everything from the SOP and the BRD: the knowledge base,
 6. Bob imports the knowledge base and checks its status until it is ready. Indexing the manual can take a while. Bob reports the status.
 7. Bob runs the unit tests for the setup script, fixes failures and re-runs them.
 8. Bob runs the setup script. It creates the `maximo_mcp` connection with kind `key_value` for draft and live, sets the key from `.env` as one entry named `apikey`, and imports the toolkit with only `os_mxapijobplan-createjobplan`. Bob then reads back the stored connection kind for draft and live and checks that it is `key_value_creds`. A success message alone is not enough. If the ADK cannot set the key from a script, Bob stops and tells you where to enter it. In watsonx Orchestrate open **Connections**, open the menu of `maximo_mcp`, and click **Edit connection**. On the **Draft** tab set the authentication type to **Key value**. Under **Credential type** choose **Team credentials**. Add one entry with the key `apikey` and, as its value, your Maximo MCP API key, then click **Save changes**. Do not use the **API Key** type, because it does not keep the header name `apikey`. Repeat on the **Live** tab, then tell Bob that the key is entered. Do not paste the key into the chat.
-9. Bob runs `tools list -v` and compares the real tool with the BRD. The tool takes a job plan number, a description and tasks. It does not take organization, site, status or durations. Bob reports any difference. If the server has no job plan creation tool, Bob stops. Listing tools works without a key, so Bob does not claim that authentication works at this point. The first proof is the job plan creation in step 7.
+9. Bob runs `tools list -v` and compares the real tool with the BRD. The tool takes a job plan number, a description and tasks. It does not take organization, site, status or durations. Bob reports any difference. If the server has no job plan creation tool, Bob stops. Listing tools works without a key, so Bob does not claim that authentication works at this point. The first proof is the job plan creation in step 6.
 10. Bob imports the agent, with your participant ID rendered into the instructions, and deploys it so that it is available in the watsonx Orchestrate chat. Bob finishes with a summary of what it created.
 
 If Bob reports that the connection or key failed, fix the value in `.env` yourself, then ask Bob: `Re-run the setup script. Do not read .env.`
@@ -228,32 +226,9 @@ Bob tests the deployed agent with the **Chat with Agent** tool from the watsonx 
 2. Look at how the agent answered. Check that every step in an answer is traceable to the manual, and that the agent asked before it drafted.
 3. If a scenario failed, ask Bob to fix it. For example: `The agent drafted a table before I answered yes. Fix the agent instructions so the offer comes first, and re-run the smoke test.`
 
-**Checkpoint:** The test report shows that the smoke tests pass. Bob has not created a job plan in Maximo. You do that yourself in step 7.
+**Checkpoint:** The test report shows that the smoke tests pass. Bob has not created a job plan in Maximo. You do that yourself in step 6.
 
-## Step 6. Evaluate and analyze the solution
-
-In this step you check the quality of the agent instructions and generate documentation. Two skills do this and they serve different purposes. **agent-instructions-evaluator** scores the instructions and finds gaps. **wxo-analyzer** documents the architecture, the agent, the toolkit and the dependencies.
-
-1. Click **Start New Task**.
-2. Enter:
-
-   ```text
-   Evaluate all agents in @agents/
-   ```
-
-3. Bob activates **agent-instructions-evaluator** and writes an evaluation report with scores, findings and prioritized recommendations.
-4. Read the recommendations. If you agree with them, ask Bob to apply them: `Implement the high priority recommendations from the evaluation report, re-import and deploy the agent only and re-run the smoke tests. Do not read .env.`
-5. Click **Start New Task** and enter:
-
-   ```text
-   Analyze this watsonx Orchestrate project and create a report.
-   ```
-
-6. Bob activates **wxo-analyzer** and writes reports with diagrams, component inventories and dependencies. Open the architecture report and compare it with the diagram in this guide.
-
-**Checkpoint:** You have an evaluation report and the analysis reports in the workspace.
-
-## Step 7. Verify in watsonx Orchestrate and Maximo
+## Step 6. Verify in watsonx Orchestrate and Maximo
 
 In this step you run the whole use case as a planner. You use the chat and the Maximo Job Plans application.
 
@@ -299,11 +274,11 @@ In this step you run the whole use case as a planner. You use the chat and the M
 
 **Checkpoint:** A job plan with tasks exists in Maximo, created through the Maximo MCP server, with the status DRAFT. The planner now reviews and approves it in Maximo. The agent cannot approve it.
 
-## Step 8. Optional: enhance the agent with read-only Maximo tools
+## Step 7. Optional: enhance the agent with read-only Maximo tools
 
 The agent now creates job plans. Planners also ask questions about data that already exists: "Do we already have a job plan for this?" or "What work orders are in progress?". These questions do not need the manual or the create flow. In this step you ask Bob for read-only tools from the Maximo MCP server and an agent that chooses between the create flow and a direct answer. The agent uses reasoning to pick the right path.
 
-This step works only if your Maximo MCP server offers read tools for job plans and work orders. Bob checks that first. If the tools are missing, Bob stops, tells you which ones, and you skip to step 9.
+This step works only if your Maximo MCP server offers read tools for job plans and work orders. Bob checks that first. If the tools are missing, Bob stops, tells you which ones, and you skip to step 8.
 
 1. Click **Start New Task**.
 2. Make sure Bob is in **Agent** mode. The change is small and the requirements are in a document, so you do not need a separate plan.
@@ -339,7 +314,7 @@ This step works only if your Maximo MCP server offers read tools for job plans a
 
 **Checkpoint:** If the server offers read tools: the agent has the create tool and the read tools, answers questions about existing job plans and work orders directly, limits the job plan list to your own job plans unless you ask for all, and still follows the confirmation steps when it creates a job plan. If the server does not offer them, Bob has reported what is missing and changed nothing.
 
-## Step 9. Test the guardrails and clean up
+## Step 8. Test the guardrails and clean up
 
 ### Guardrail tests
 
@@ -376,7 +351,7 @@ Maximo is shared, so delete only your own job plans.
 
 ## Summary and next steps
 
-You used Bob to build a Maximo job plan assistant from a BRD. You converted the BRD into an SOP, and Bob used it to create and test the knowledge base, connection, toolkit and agent in watsonx Orchestrate. You evaluated and documented the solution, verified the result in a Maximo that you share with other participants, and, if your server allowed it, added read-only tools with one prompt.
+You used Bob to build a Maximo job plan assistant from a BRD. You converted the BRD into an SOP, and Bob used it to create and test the knowledge base, connection, toolkit and agent in watsonx Orchestrate. You verified the result in a Maximo that you share with other participants, and, if your server allowed it, added read-only tools with one prompt.
 
 watsonx Orchestrate supplies the chat, the retrieval and the tool calling. The Maximo MCP server turns Maximo into a tool the agent can call, without integration code. Maximo stays the system of record and the place where approval happens. Bob compresses the build into a specification, a review and a run. Every step in a draft can be traced to the manual, and nothing reaches Maximo without a person saying yes.
 
