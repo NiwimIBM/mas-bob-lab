@@ -1,23 +1,59 @@
 # Lab: Build a job plan assistant with IBM Bob
 
-In this lab you use IBM Bob to build an AI assistant for maintenance planners. You describe what you want in a document. Bob does the building. You do not need to write code.
+## Why this lab
 
-## What you will build
+Maintenance procedures usually live in PDF manuals. To create a job plan in Maximo, a planner reads the manual and types every task in by hand. This takes time, and steps can be missed or copied wrong.
 
-A chat assistant that:
+In this lab you build an AI assistant that does the reading and drafting for the planner. The planner chats with it, checks the steps, and the assistant creates the job plan in Maximo.
 
-1. Answers questions about a wagon maintenance manual.
-2. Offers to turn a procedure from the manual into a Maximo job plan.
+You also learn a way of working. You do not write code or long prompts. You describe what you want in a document, and **IBM Bob**, an AI development assistant, builds it. You review and test the result.
+
+## What you will do
+
+1. **Start Bob** and give it your lab files and your Maximo access details.
+2. **Let Bob write a plan.** Bob reads the Business Requirements Document (BRD) and writes a Standard Operating Procedure (SOP), a step-by-step plan, from it. You review the SOP.
+3. **Let Bob build the assistant** from that plan and test it.
+4. **Use the assistant** as a planner: ask about a procedure, change the steps and create a job plan in Maximo.
+5. **Test the safety rules and clean up.**
+
+## The documents you work with
+
+You do not write any of these from scratch. Your facilitator gives you the first group. Bob creates the last one.
+
+| Document | What it is | Who makes it |
+| --- | --- | --- |
+| **Business Requirements Document (BRD)** (`jobplan-brd.md`) | Describes in plain language what the assistant must do, what it must never do and how to test it. Bob builds from this. | Facilitator |
+| **Maintenance manual** (`air-brake-system.pdf`) | The wagon air brake manual. The assistant uses it as its only source of technical content. | Facilitator |
+| **Settings file** (`.env.example`, which becomes your `.env`) | Holds your private Maximo access details. | You fill it in |
+| **Extra requirements** (`enhancement-brief.md`) | Used only in the optional Step 6. | Facilitator |
+| **Standard Operating Procedure (SOP)** | Bob turns the BRD into this step-by-step plan: how the assistant behaves, what each step does and how to test it. You review it before anything is built. | Bob |
+
+## What will be created
+
+Bob creates these in watsonx Orchestrate. You do not need to set them up yourself.
+
+| Part | In plain terms |
+| --- | --- |
+| **Assistant** (called an *agent* in watsonx Orchestrate) | The chat assistant, named **Job Plan Author**. |
+| **Knowledge base** | The manual, stored so that the assistant can search it. |
+| **Connection to Maximo** | Where your Maximo access key is stored securely. |
+| **Maximo tool** | The one action the assistant is allowed to use: create a job plan in Maximo. |
+
+## What the assistant will do
+
+1. Answers questions about the manual.
+2. Offers to turn a procedure into a Maximo job plan.
 3. Lets you change the steps.
-4. Creates the job plan in Maximo only after you say "yes".
+4. Shows you what it will send to Maximo and creates the job plan only after you say "yes".
 
 The job plan is saved with the status DRAFT. A person approves it in Maximo. The assistant cannot approve anything.
 
-## How it fits together
+## The products
 
-- **IBM Bob** builds the assistant for you. Bob is only used during the lab.
+- **IBM Bob** builds the assistant for you. You use Bob only during the lab.
 - **watsonx Orchestrate** runs the assistant and its chat.
 - **Maximo** stores the job plans.
+- **Maximo MCP server** is the connection point that lets the assistant talk to Maximo. You only need its address, which your facilitator gives you.
 
 Everyone shares one Maximo. Your assistant adds your participant ID in front of each job plan description, for example `[P07] Dismantling of brake cylinder`. This keeps your job plans apart from everyone else's.
 
@@ -74,7 +110,7 @@ Your facilitator gives you:
 
 ## Step 3. Turn the requirements into a plan
 
-Bob first converts the requirements document into a step-by-step plan, called an SOP. You review it before anything is built.
+Bob first converts the Business Requirements Document (BRD) into a Standard Operating Procedure (SOP), a step-by-step plan. You review it before anything is built.
 
 1. Make sure Bob is in **Agent** mode. Bob can only create the SOP file in this mode.
 2. Enter:
@@ -201,12 +237,12 @@ Your facilitator disables the Maximo API key after the lab.
 
 ## What you did
 
-You wrote no code. You gave Bob a requirements document, and Bob turned it into a plan, built the assistant and tested it. The assistant reads the manual, drafts a job plan with you, and creates it in Maximo only after you say "yes".
+You wrote no code. You gave Bob a BRD, and Bob turned it into an SOP, built the assistant and tested it. The assistant reads the manual, drafts a job plan with you, and creates it in Maximo only after you say "yes".
 
 ### Ideas to try next
 
 - Ask about a different part of the manual, such as the distributor valve, and compare the answer with the manual.
-- Change the requirements document, for example "always include an isolation step first", and ask Bob to update the assistant.
+- Change the BRD, for example "always include an isolation step first", and ask Bob to update the assistant.
 - Replace the PDF with your own maintenance manual and let Bob rebuild.
 
 ### Before using this for real work
