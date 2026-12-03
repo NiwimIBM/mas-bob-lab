@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Applies to | `jobplan_author_agent`, the toolkit `maximo_mcp_toolkit` and the connection `maximo_mcp` built from `@docs/jobplan-brd-v3.md` |
+| Applies to | `jobplan_author_agent`, the toolkit `maximo_mcp_toolkit` and the connection `maximo_mcp` built from `@docs/jobplan-brd.md` |
 | Change type | Add read-only tools from the Maximo MCP server, if the server offers them, and update the agent so it routes between creating a job plan and answering questions about existing Maximo data |
 | Intended reader | Bob (`wxo-builder` skill) and the lab attendee |
 
@@ -32,7 +32,7 @@ This brief extends the BRD rule that the toolkit exposes only `os_mxapijobplan-c
 
 | ID | Requirement |
 | --- | --- |
-| ER-8 | The agent keeps all existing behavior in section 8 of `@docs/jobplan-brd-v3.md`, including the confirmation steps, the participant prefix and the "never ask for organization, site or job plan number" rule. |
+| ER-8 | The agent keeps all existing behavior in section 8 of `@docs/jobplan-brd.md`, including the confirmation steps, the participant prefix and the "never ask for organization, site or job plan number" rule. |
 | ER-9 | The agent decides what the planner wants from the request: (a) a question about the manual or a request to create a job plan, which follows the existing flow; (b) a question about job plans that already exist, which uses the job plan read tool; (c) a question about work orders, which uses the work order read tool. |
 | ER-10 | For (b) and (c) the agent does not search the manual, does not offer to create a job plan and does not draft a table. It shows the results as a short table, says how many were returned, and says if the list was limited. If nothing matches, it says so. |
 | ER-10a | By default, for (b) the agent shows only job plans whose description starts with the participant prefix `[<participant_id>] `, and says that the list is limited to the participant's own job plans. This is an instruction to the agent, not a guard in code. Only when the planner explicitly asks for job plans of everyone or of other participants does the agent show job plans without the prefix filter, and it says that the list includes job plans of other participants. |
@@ -68,7 +68,7 @@ Acceptance criteria:
 
 1. If the MCP server offers read tools: they exist in `maximo_mcp_toolkit`, are assigned to `jobplan_author_agent`, and use the `maximo_mcp` connection. If it does not, Bob stopped, reported what is missing and changed nothing.
 2. EA-1 to EA-7 behave as described, for the tools that exist.
-3. Existing tests and scenarios TS-1 to TS-8 in `@docs/jobplan-brd-v3.md` still pass.
+3. Existing tests and scenarios TS-1 to TS-8 in `@docs/jobplan-brd.md` still pass.
 4. No new write path to Maximo exists. No credential value appears in any file, log, chat or command output.
 
 ## 4. Notes for the builder

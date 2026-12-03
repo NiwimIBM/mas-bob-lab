@@ -12,7 +12,7 @@ There is no custom REST code and no custom Python tool. The Maximo MCP server ex
 
 Everyone in the workshop has their own watsonx Orchestrate environment but shares one Maximo. To keep your job plans apart from those of other participants, the agent adds your participant ID in square brackets to the start of every job plan description it creates, for example `[P07] Dismantling of brake cylinder`.
 
-You work from a BRD instead of long prompts. Bob converts the BRD into a standard operating procedure (SOP), builds the solution from the SOP, tests it, evaluates it and documents it. You send short prompts such as `Create SOP for this BRD @docs/jobplan-brd-v3.md`. You open the watsonx Orchestrate and Maximo user interfaces only to check the result.
+You work from a BRD instead of long prompts. Bob converts the BRD into a standard operating procedure (SOP), builds the solution from the SOP, tests it, evaluates it and documents it. You send short prompts such as `Create SOP for this BRD @docs/jobplan-brd.md`. You open the watsonx Orchestrate and Maximo user interfaces only to check the result.
 
 This lab follows the approach of the IBM Developer tutorial [Build AI agents from business requirements with IBM Bob and watsonx Orchestrate](https://developer.ibm.com/tutorials/build-ai-agents-business-requirements-bob-watsonx-orchestrate/). It uses Maximo instead of IT incident handling.
 
@@ -65,7 +65,7 @@ Your facilitator has prepared these for you:
 - A watsonx Orchestrate environment where you can create agents and API keys.
 - A Maximo MCP server for a shared Maximo Manage environment with demo data for organization `EAGLENA` and site `BEDFORD`. The server is reachable from the internet (the toolkit runs in watsonx Orchestrate, not on your laptop) and offers a job plan creation tool for `MXAPIJOBPLAN`.
 - Your Maximo values: the MCP server URL (it ends in `/mcp`), a temporary API key for your own least-privilege integration user (it can create job plans), and your participant ID (2 to 8 letters or digits).
-- The lab files: `docs/jobplan-brd-v3.md`, `docs/enhancement-brief-v3.md`, `docs/air-brake-system.pdf` and `.env.example.v2`.
+- The lab files: `docs/jobplan-brd.md`, `docs/enhancement-brief.md`, `docs/air-brake-system.pdf` and `.env.example`.
 
 You need to bring:
 
@@ -106,9 +106,9 @@ In this step you add the lab documents and your Maximo values. This is the only 
 ### Add the lab documents
 
 1. In the workspace, create a folder named **docs**.
-2. Copy `jobplan-brd-v3.md`, `enhancement-brief-v3.md` and `air-brake-system.pdf` into it.
-3. Copy `.env.example.v2` into the workspace root.
-4. Open `docs/jobplan-brd-v3.md` and skim sections 8, 9 and 10. This document is the specification Bob works from. Nothing else tells Bob what to build.
+2. Copy `jobplan-brd.md`, `enhancement-brief.md` and `air-brake-system.pdf` into it.
+3. Copy `.env.example` into the workspace root.
+4. Open `docs/jobplan-brd.md` and skim sections 8, 9 and 10. This document is the specification Bob works from. Nothing else tells Bob what to build.
 
 ### Get your Maximo values
 
@@ -119,7 +119,7 @@ Your facilitator gives you three values: the Maximo MCP server URL, your API key
 Run these commands in a terminal in your workspace folder. Bob's built-in terminal works.
 
 ```bash
-cp .env.example.v2 .env
+cp .env.example .env
 chmod 600 .env
 echo ".env" >> .gitignore
 ```
@@ -156,7 +156,7 @@ In this step Bob converts the BRD into a standard operating procedure. The SOP i
 2. Enter this prompt:
 
    ```text
-   Create SOP for this BRD @docs/jobplan-brd-v3.md
+   Create SOP for this BRD @docs/jobplan-brd.md
    ```
 
 3. Bob activates the **sop-builder** skill and may start a subagent to gather context. Approve any read-only action it asks for.
@@ -188,7 +188,7 @@ In this step Bob builds everything from the SOP and the BRD: the knowledge base,
 3. Enter this prompt. If Bob named the SOP differently, use that file name.
 
    ```text
-   Build the agent, toolkit, knowledge base and connection on watsonx Orchestrate based on this SOP @docs/jobplan-author-sop.md and BRD @docs/jobplan-brd-v3.md. Do not read, print or edit .env.
+   Build the agent, toolkit, knowledge base and connection on watsonx Orchestrate based on this SOP @docs/jobplan-author-sop.md and BRD @docs/jobplan-brd.md. Do not read, print or edit .env.
    ```
 
 4. Bob activates the **wxo-builder** skill and creates a task list. Review it. It should cover the knowledge base, the setup script, the toolkit, the agent, the tests and the import.
@@ -310,7 +310,7 @@ This step works only if your Maximo MCP server offers read tools for job plans a
 3. Enter:
 
    ```text
-   Add read-only Maximo MCP tools and update the agent, based on @docs/enhancement-brief-v3.md and @docs/jobplan-brd-v3.md. Do not read .env.
+   Add read-only Maximo MCP tools and update the agent, based on @docs/enhancement-brief.md and @docs/jobplan-brd.md. Do not read .env.
    ```
 
 4. Bob lists the tools of the Maximo MCP server. If a read tool for job plans or work orders is missing, Bob stops and reports it. Otherwise Bob re-imports the toolkit with the create tool plus the read tools, updates the agent and its instructions, adds starter prompts, imports and deploys the agent, and smoke-tests the three paths. Approve each action with **Approve once**.
