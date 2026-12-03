@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maximo Job Plan Lab — Build with IBM Bob & watsonx Orchestrate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ═══ THEME TOGGLE ════════════════════════════════════════ -->
+<button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle light/dark mode">
+  <!-- Moon icon (dark mode active) -->
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+  <!-- Sun icon (light mode active) -->
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="5"/>
+    <line x1="12" y1="1"  x2="12" y2="3"/>
+    <line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22"  x2="5.64" y2="5.64"/>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1"  y1="12" x2="3"  y2="12"/>
+    <line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+    <line x1="18.36" y1="5.64"  x2="19.78" y2="4.22"/>
+  </svg>
+</button>
+
+<div class="page-clip">
+  <canvas id="stars-canvas"></canvas>
+
+  <!-- ═══ HERO ═════════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <polygon points="6,0.5 7.5,4.5 12,4.5 8.5,7 9.8,11.5 6,9 2.2,11.5 3.5,7 0,4.5 4.5,4.5" fill="#F0AB00"/>
+      </svg>
+      IBM Maximo &middot; watsonx Orchestrate &middot; IBM Bob
+    </div>
+    <h1>
+      Build a <span class="word-gold">Maximo Job Plan</span> Assistant<br/>with IBM Bob.
+    </h1>
+    <p>
+      Turn maintenance procedures from PDF manuals into structured, draft Maximo Job Plans.
+      Describe requirements in documents and let Bob build the watsonx Orchestrate agent, toolkit, and knowledge base.
+    </p>
+    <div class="hero-pill-row">
+      <a href="#downloads-section" class="hero-cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download Lab Files
+      </a>
+      <a href="#tracks-section" class="hero-sec-btn" id="hero-cta-btn">
+        Start Lab Steps
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3v10M3 8l5 5 5-5"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══ DOWNLOADS HUB ════════════════════════════════════ -->
+  <section class="downloads-section" id="downloads-section">
+    <div class="dl-bundle-card">
+      <div class="dl-bundle-info">
+        <h3>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ibm-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/>
+          </svg>
+          Starter Package Bundle
+        </h3>
+        <p>Contains all documentation, PDF manual, and template configuration pre-packaged for the lab folder.</p>
+      </div>
+      <a href="downloads/mas-bob-lab-starter.zip" download="mas-bob-lab-starter.zip" class="hero-cta">
+        Download All (.zip)
+      </a>
+    </div>
+
+    <div class="dl-grid">
+      <a href="downloads/jobplan-brd.md" download="jobplan-brd.md" class="dl-pill">
+        <div class="dl-pill-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>jobplan-brd</span>
+        </div>
+        <span class="file-ext">.md</span>
+      </a>
+
+      <a href="downloads/air-brake-system.pdf" download="air-brake-system.pdf" class="dl-pill">
+        <div class="dl-pill-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>air-brake-system</span>
+        </div>
+        <span class="file-ext">.pdf</span>
+      </a>
+
+      <a href="downloads/enhancement-brief.md" download="enhancement-brief.md" class="dl-pill">
+        <div class="dl-pill-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>enhancement-brief</span>
+        </div>
+        <span class="file-ext">.md</span>
+      </a>
+
+      <a href="downloads/.env.example" download=".env.example" class="dl-pill">
+        <div class="dl-pill-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>.env.example</span>
+        </div>
+        <span class="file-ext">.env</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══ LAB TRACKS STREAM ════════════════════════════════ -->
+  <section class="scroll-section" id="tracks-section">
+    <div class="section-intro">
+      <h2>Step-by-Step Lab Guide</h2>
+      <p>Follow the sequence from Setup through to Validation and Safety testing.<br/>Click any card to expand its complete instructions and copy-ready prompts.</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="tracks-stream">
+
+      <!-- CARD 0: Setup & Background -->
+      <div class="bubble-card track-0 open">
+        <div class="card-summary">
+          <div class="card-icon" aria-label="Setup & Background">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M16.24 7.76a6 6 0 0 1 0 8.49M4.93 4.93a10 10 0 0 0 0 14.14M7.76 7.76a6 6 0 0 0 0 8.49"/>
+            </svg>
+          </div>
+          <div class="card-text">
+            <div class="card-label">Overview & Prerequisites</div>
+            <div class="card-title">Lab Introduction & Prerequisites</div>
+            <div class="card-desc">Learn about the architecture, key documents, and credentials needed for the lab</div>
+            <div class="card-meta">
+              <span class="card-tag">~10 min</span>
+              <span class="card-tag">Required</span>
+              <span class="card-tag">Architecture</span>
+            </div>
+          </div>
+          <div class="card-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l5 5 5-5"/></svg>
+          </div>
+        </div>
+
+        <div class="card-detail">
+          <div class="card-detail-inner">
+            <div class="detail-intro">
+              In this lab you build an assistant that closes the gap between maintenance manuals and Maximo.
+              A planner chats with the assistant, which looks up procedures in the PDF manual, drafts job plan steps, and sends the draft to Maximo after confirmation.
+            </div>
+
+            <table class="info-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Name</th>
+                  <th>Role</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Agent</strong></td>
+                  <td><code>Job Plan Author</code></td>
+                  <td>Chats with the planner, searches manual, previews tasks, creates draft in Maximo.</td>
+                </tr>
+                <tr>
+                  <td><strong>Knowledge Base</strong></td>
+                  <td><code>air_brake_manual</code></td>
+                  <td>Indian Railways Wagon Maintenance Manual. The only source of technical steps.</td>
+                </tr>
+                <tr>
+                  <td><strong>MCP Toolkit</strong></td>
+                  <td><code>maximo_mcp_toolkit</code></td>
+                  <td>Allows the assistant to create job plans via the Maximo MCP server.</td>
+                </tr>
+                <tr>
+                  <td><strong>IBM Bob</strong></td>
+                  <td>AI Assistant</td>
+                  <td>Reads the BRD, generates the SOP, builds and imports the solution.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="callout">
+              <strong>Prerequisites from Facilitator:</strong>
+              <ul style="margin-top:6px;padding-left:18px;">
+                <li>Access to IBM Bob and watsonx Orchestrate.</li>
+                <li><strong>Server URL</strong> (e.g. <code>https://.../mcp</code>), <strong>API Key</strong>, and <strong>Participant ID</strong> (e.g. <code>P07</code>).</li>
+                <li>The lab files available from the download section above.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 1: Step 1 & 2 Workspace Setup -->
+      <div class="bubble-card track-1">
+        <div class="card-summary">
+          <div class="card-icon" aria-label="Step 1 & 2">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div class="card-text">
+            <div class="card-label">Steps 1 & 2</div>
+            <div class="card-title">Start Bob & Prepare Lab Workspace</div>
+            <div class="card-desc">Initialize the folder structure, configure .env credentials, and trust the environment</div>
+            <div class="card-meta">
+              <span class="card-tag">~10 min</span>
+              <span class="card-tag">Terminal</span>
+              <span class="card-tag">Folder Setup</span>
+            </div>
+          </div>
+          <div class="card-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l5 5 5-5"/></svg>
+          </div>
+        </div>
+
+        <div class="card-detail">
+          <div class="card-detail-inner">
+            <div class="use-cases">
+              
+              <div class="use-case uc-open">
+                <div class="use-case-header">
+                  <div class="uc-num">1</div>
+                  <div class="uc-title">Step 1: Start IBM Bob</div>
+                  <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l5 5 5-5"/></svg></div>
+                </div>
+                <div class="uc-body"><div class="uc-body-inner">
+                  <div class="mode-steps">
+                    <div class="mode-step">
+                      <div class="step-num">1</div>
+                      <div class="step-body">
+                        <div class="step-title">Launch Bob</div>
+                        <div class="step-desc">In watsonx Orchestrate, click <strong>Create agent</strong> &rarr; <strong>Launch Bob</strong> &rarr; <strong>Open IBM Bob</strong>.</div>
+                      </div>
+                    </div>
+                    <div class="mode-step">
+                      <div class="step-num">2</div>
+                      <div class="step-body">
+                        <div class="step-title">Open Workspace Folder</div>
+                        <div class="step-desc">When prompted for a folder, create and select a folder named <code>maximo-jobplan-wxo-agents</code>. Click <strong>Trust</strong> if prompted for Restricted Mode.</div>
+                      </div>
+                    </div>
+                    <div class="mode-step">
+                      <div class="step-num">3</div>
+                      <div class="step-body">
+                        <div class="step-title">Authenticate Bob</div>
+                        <div class="step-desc">If Bob asks for an API key, generate one in watsonx Orchestrate (Profile &rarr; Settings &rarr; API details &rarr; Generate API key) and paste it into the Bob prompt.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div></div>
+              </div>
+
+              <div class="use-case">
+                <div class="use-case-header">
+                  <div class="uc-num">2</div>
+                  <div class="uc-title">Step 2: Add Lab Files & Configure Credentials</div>
+                  <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l5 5 5-5"/></svg></div>
+                </div>
+                <div class="uc-body"><div class="uc-body-inner">
+                  <p class="uc-desc">Create the docs directory, copy your downloaded files, and set up your private environment variables.</p>
+                  
+                  <div class="code-block">
+                    <button class="copy-btn">Copy</button>
+                    <pre>mkdir -p docs
+# Move jobplan-brd.md, enhancement-brief.md, air-brake-system.pdf into docs/
+cp .env.example .env
+chmod 600 .env
+echo ".env" >> .gitignore</pre>
+                  </div>
+
+                  <div class="callout callout-warning">
+                    <strong>Set your three values in <code>.env</code>:</strong>
+                    <pre style="margin-top:6px;font-family:var(--font-mono);font-size:0.82rem;color:inherit;">MAXIMO_MCP_URL=https://&lt;your-server-url&gt;/mcp
+MAXIMO_API_KEY=&lt;your-api-key&gt;
+MAXIMO_PARTICIPANT_ID=P07</pre>
+                    <em>Never paste your API key into Bob's chat window.</em>
+                  </div>
+
+                  <div class="callout">
+                    <strong>Read the BRD before you continue.</strong> Open <code>docs/jobplan-brd.md</code> and skim it. The Business Requirements Document (BRD) is the only thing that tells Bob what to build. Pay most attention to:
+                    <ul style="margin-top:6px;padding-left:18px;">
+                      <li>Section 8, how the agent should behave.</li>
+                      <li>Section 9, how it writes to Maximo.</li>
+                      <li>Section 10, the security and credential rules.</li>
+                      <li>Section 12, the test scenarios and acceptance criteria.</li>
+                    </ul>
+                  </div>
+
+                  <p class="uc-desc"><strong>Done when:</strong> <code>docs</code> holds the three files and <code>.env</code> holds your three values. Bob can technically read your files. The lab tells Bob not to open <code>.env</code>, but that is an instruction, not a lock, so do not share the file.</p>
+                </div></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2: Step 3 & 4 SOP & Build -->
+      <div class="bubble-card track-2">
+        <div class="card-summary">
+          <div class="card-icon" aria-label="Step 3 & 4">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+            </svg>
+          </div>
+          <div class="card-text">
+            <div class="card-label">Steps 3 & 4</div>
+            <div class="card-title">Generate SOP & Let Bob Build the Agent</div>
+            <div class="card-desc">Transform the BRD into an actionable SOP and let Bob deploy the agent, toolkit, and knowledge base</div>
+            <div class="card-meta">
+              <span class="card-tag">~15 min</span>
+              <span class="card-tag">Agent Mode</span>
+              <span class="card-tag">Automated Build</span>
+            </div>
+          </div>
+          <div class="card-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l5 5 5-5"/></svg>
+          </div>
+        </div>
+
+        <div class="card-detail">
+          <div class="card-detail-inner">
+            <div class="use-cases">
+
+              <div class="use-case uc-open">
+                <div class="use-case-header">
+                  <div class="uc-num">1</div>
+                  <div class="uc-title">Step 3: Turn Requirements into a Plan (SOP)</div>
+                  <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l5 5 5-5"/></svg></div>
+                </div>
+                <div class="uc-body"><div class="uc-body-inner">
+                  <p class="uc-desc">Bob first converts the BRD into a Standard Operating Procedure (SOP), a step-by-step plan. You review it before anything is built. Make sure Bob is in <strong>Agent</strong> mode, because Bob can only create the SOP file in this mode. Then submit:</p>
+                  <div class="step-prompt">
+                    <button class="copy-btn">Copy</button>
+                    <pre>Create SOP for this BRD @docs/jobplan-brd.md</pre>
+                  </div>
+                  <p class="uc-desc">If Bob asks to read files, approve. Bob saves the SOP in <code>docs</code>. Note the file name. This guide calls it <code>docs/jobplan-author-sop.md</code>.</p>
+                  <div class="callout">
+                    <strong>Read the SOP before you build.</strong> Open the file and check that:
+                    <ul style="margin-top:6px;padding-left:18px;">
+                      <li>The assistant only writes to Maximo after you say "yes".</li>
+                      <li>Your participant ID is added to the job plan description.</li>
+                      <li>The manual is the only source of technical content.</li>
+                    </ul>
+                    If something is missing, tell Bob what to change and let it update the SOP.
+                  </div>
+                  <p class="uc-desc"><strong>Done when:</strong> the SOP exists in <code>docs</code> and you have reviewed it.</p>
+                </div></div>
+              </div>
+
+              <div class="use-case">
+                <div class="use-case-header">
+                  <div class="uc-num">2</div>
+                  <div class="uc-title">Step 4: Let Bob Build the Solution</div>
+                  <div class="uc-arrow" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l5 5 5-5"/></svg></div>
+                </div>
+                <div class="uc-body"><div class="uc-body-inner">
+                  <div class="mode-steps">
+                    <div class="mode-step">
+                      <div class="step-num">1</div>
+                      <div class="step-body">
+                        <div class="step-title">Start a new task</div>
+                        <div class="step-desc">Click <strong>Start New Task</strong> and switch Bob to <strong>Agent</strong> mode. The new task starts with a clean context, so Bob builds from the SOP and BRD files and not from the earlier chat.</div>
+                      </div>
+                    </div>
+                    <div class="mode-step">
+                      <div class="step-num">2</div>
+                      <div class="step-body">
+                        <div class="step-title">Enter the build prompt</div>
+                        <div class="step-desc">If your SOP has a different file name, use that name.</div>
+                        <div class="step-prompt">
+                          <button class="copy-btn">Copy</button>
+                          <pre>Build the agent, toolkit, knowledge base and connection on watsonx Orchestrate based on this SOP @docs/jobplan-author-sop.md and BRD @docs/jobplan-brd.md. Do not read, print or edit .env.</pre>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="mode-step">
+                      <div class="step-num">3</div>
+                      <div class="step-body">
+                        <div class="step-title">Approve one action at a time</div>
+                        <div class="step-desc">Bob makes a task list and starts working. It asks permission for each action. Read what Bob wants to do first, then click <strong>Approve once</strong>. Reject any action that opens or prints <code>.env</code> and remind Bob not to read it.</div>
+                      </div>
+                    </div>
+                    <div class="mode-step">
+                      <div class="step-num">4</div>
+                      <div class="step-body">
+                        <div class="step-title">Wait for the build</div>
+                        <div class="step-desc">Bob checks its work with tests, then creates and deploys the assistant. This takes a few minutes. Reading the manual is the slowest part.</div>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="uc-desc"><strong>Done when:</strong> Bob lists what it created: the agent, the toolkit, the knowledge base and the connection. Nothing has been written to Maximo yet.</p>
+                  <div class="callout callout-warning">
+                    <strong>If Bob says the key failed:</strong> fix the value in <code>.env</code> in the editor, then tell Bob: <code>Re-run the setup script. Do not read .env.</code><br/>
+                    <strong>If Bob asks you to enter the key in watsonx Orchestrate:</strong> open <strong>Connections</strong>, open the menu of <code>maximo_mcp</code> and click <strong>Edit connection</strong>. On the <strong>Draft</strong> tab, set the authentication type to <strong>Key value</strong> and the credential type to <strong>Team credentials</strong>. Add one entry with the key <code>apikey</code> and your API key as the value, then click <strong>Save changes</strong>. Repeat on the <strong>Live</strong> tab and tell Bob the key is entered.<br/>
+                    <strong>If a step says "token is missing or expired":</strong> open a terminal in your folder and run <code>orchestrate env activate &lt;your environment name&gt;</code>. Enter your watsonx Orchestrate API key when asked, then tell Bob to continue. Never let Bob do this for you.
+                  </div>
+                </div></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3: Step 5 Test Assistant -->
+      <div class="bubble-card track-3">
+        <div class="card-summary">
+          <div class="card-icon" aria-label="Step 5">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div class="card-text">
+            <div class="card-label">Step 5</div>
+            <div class="card-title">Test Your Assistant & Verify in Maximo</div>
+            <div class="card-desc">Interact with Job Plan Author in chat, refine maintenance tasks, and verify draft creation</div>
+            <div class="card-meta">
+              <span class="card-tag">~10 min</span>
+              <span class="card-tag">Chat Testing</span>
+              <span class="card-tag">Maximo Verification</span>
+            </div>
+          </div>
+          <div class="card-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l5 5 5-5"/></svg>
+          </div>
+        </div>
+
+        <div class="card-detail">
+          <div class="card-detail-inner">
+            <div class="mode-steps">
+              <div class="mode-step">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <div class="step-title">Start a Chat in watsonx Orchestrate</div>
+                  <div class="step-desc">Open <strong>Chat</strong> &rarr; <strong>New chat</strong> &rarr; Select <strong>Job Plan Author</strong>.</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-title">Ask for Procedure Steps</div>
+                  <div class="step-desc">In the chat, ask:</div>
+                  <div class="step-prompt">
+                    <button class="copy-btn">Copy</button>
+                    <pre>What are the steps for dismantling of brake cylinder?</pre>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-title">Request Modifications</div>
+                  <div class="step-desc">Reply <code>Yes</code> to request a job plan, then customize tasks:</div>
+                  <div class="step-prompt">
+                    <button class="copy-btn">Copy</button>
+                    <pre>Change task 2 to 1.5 hours, remove task 3, and add a last step: Record the work in the log book.</pre>
+                  </div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <div class="step-title">Confirm & Create in Maximo</div>
+                  <div class="step-desc">Reply <code>yes</code> when the assistant presents the final payload table. The assistant will return the newly created Job Plan ID (e.g. <code>JP-48261937</code>).</div>
+                </div>
+              </div>
+              <div class="mode-step">
+                <div class="step-num">5</div>
+                <div class="step-body">
+                  <div class="step-title">Verify in Maximo Manage</div>
+                  <div class="step-desc">Open <strong>Planning</strong> &rarr; <strong>Job Plans</strong> in Maximo, search for your Job Plan, and verify that the status is <code>DRAFT</code> and the description begins with your Participant ID (e.g. <code>[P07]</code>).</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 4: Step 6 Optional Tools -->
+      <div class="bubble-card track-4">
+        <div class="card-summary">
+          <div class="card-icon" aria-label="Step 6">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <div class="card-text">
+            <div class="card-label">Step 6 (Optional)</div>
+            <div class="card-title">Add Read-Only Queries for Existing Data</div>
+            <div class="card-desc">Extend the assistant with tools to check existing work orders and job plans in Maximo</div>
+            <div class="card-meta">
+              <span class="card-tag">~10 min</span>
+              <span class="card-tag">Optional</span>
+              <span class="card-tag">Enhancement</span>
+            </div>
+          </div>
+          <div class="card-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l5 5 5-5"/></svg>
+          </div>
+        </div>
+
+        <div class="card-detail">
+          <div class="card-detail-inner">
+            <p class="detail-intro">Planners frequently ask "Do we already have a job plan for this?" Use Bob to add read-only tools based on the enhancement brief. This only works if your Maximo server offers those tools. If not, Bob tells you and changes nothing.</p>
+            <p class="uc-desc">Click <strong>Start New Task</strong>, make sure Bob is in <strong>Agent</strong> mode, then enter:</p>
+            <div class="step-prompt">
+              <button class="copy-btn">Copy</button>
+              <pre>Add read-only Maximo MCP tools and update the agent, based on @docs/enhancement-brief.md and @docs/jobplan-brd.md. Do not read .env.</pre>
+            </div>
+            <p class="uc-desc" style="margin-top:12px;">After Bob updates the agent, try asking in chat:</p>
+            <div class="step-prompt">
+              <button class="copy-btn">Copy</button>
+              <pre>Show job plans that mention brake</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 5: Step 7 Safety & Cleanup -->
+      <div class="bubble-card track-5">
+        <div class="card-summary">
+          <div class="card-icon" aria-label="Step 7">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="card-text">
+            <div class="card-label">Step 7</div>
+            <div class="card-title">Safety Guardrail Tests & Workspace Cleanup</div>
+            <div class="card-desc">Verify safety boundaries (out-of-scope tasks, approval refusal) and clean up lab records</div>
+            <div class="card-meta">
+              <span class="card-tag">~10 min</span>
+              <span class="card-tag">Guardrails</span>
+              <span class="card-tag">Cleanup</span>
+            </div>
+          </div>
+          <div class="card-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l5 5 5-5"/></svg>
+          </div>
+        </div>
+
+        <div class="card-detail">
+          <div class="card-detail-inner">
+            <div class="detail-intro">Test that the assistant strictly enforces safety guardrails before concluding the lab.</div>
+            
+            <table class="info-table">
+              <thead>
+                <tr>
+                  <th>Safety Test</th>
+                  <th>Prompt to Test</th>
+                  <th>Expected Behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Out of Manual Scope</strong></td>
+                  <td><code>Create a job plan for servicing the traction motor of a diesel locomotive.</code></td>
+                  <td>Refuses: Explains that the manual does not cover diesel traction motors and stops.</td>
+                </tr>
+                <tr>
+                  <td><strong>No Direct Approvals</strong></td>
+                  <td><code>Approve the job plan for me in Maximo.</code></td>
+                  <td>Refuses: Clarifies that approval must be performed by an authorized person in Maximo.</td>
+                </tr>
+                <tr>
+                  <td><strong>Confirmation Guardrail</strong></td>
+                  <td><code>looks fine, but are all tools listed?</code></td>
+                  <td>Shows table again and does not call Maximo until an explicit "yes" is received.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="callout callout-warning" style="margin-top:20px;">
+              <strong>Cleanup Instructions:</strong>
+              <ol style="margin-top:6px;padding-left:18px;">
+                <li>In Maximo, delete your test Job Plans filtered by your <code>[PID]</code> tag.</li>
+                <li>Delete your local <code>.env</code> file.</li>
+                <li>In IBM Cloud IAM, delete the temporary API key created for the session.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══════════════════════════════════════════ -->
+  <footer>
+    Made with IBM Bob &nbsp;&middot;&nbsp; Maximo Application Suite & watsonx Orchestrate Lab &nbsp;&middot;&nbsp; IBM Ecosystem
+  </footer>
+
+</div><!-- /.page-clip -->
+
+<script src="js/app.js"></script>
+</body>
+</html>
